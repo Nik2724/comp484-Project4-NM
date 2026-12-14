@@ -34,6 +34,7 @@ let currentIndex = 0;
 let correctCount = 0;
 let overlays = [];
 let acceptingClicks = false;
+let quizOrder = []; 
 
 //timer
 let startTime = 0;
@@ -71,6 +72,7 @@ function initMap(){
 function startGame(){
     currentIndex = 0;
     correctCount = 0;
+    quizOrder = shuffle(LOCATIONS.slice());
 
     //Remove old markers
     overlays.forEach(function(shape){
@@ -86,7 +88,7 @@ function startGame(){
 }
 
 function askQuestion(){
-    const location = LOCATIONS[currentIndex];
+    const location = quizOrder[currentIndex];
     addListItem("Where is "+ location.name + "?", "question");
     acceptingClicks = true;
 }
@@ -97,7 +99,7 @@ function handleGuess(latLng) {
     }
     acceptingClicks = false;
 
-    const location = LOCATIONS[currentIndex];
+    const location = quizOrder[currentIndex];
     const area = new google.maps.LatLngBounds(
         { lat: location.bounds.south, lng: location.bounds.west },
         { lat: location.bounds.north, lng: location.bounds.east }
@@ -143,6 +145,16 @@ function endGame() {
     }
         showHighScore();
         document.getElementById("restart-btn").hidden = false;
+}
+//shuffes the order of the questions
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+    }
+    return array;
 }
 
 // map shapes drawings
