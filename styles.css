@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    padding: 24px;
+    background-color: #f4ecd8;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1a1a1a;
+}
+ 
+/* Header banner */
+.site-header {
+    max-width: 1150px;
+    margin: 0 auto 20px;
+    padding: 18px 24px;
+    background-color: #d22030;   /* CSUN red */
+    color: #ffffff;
+    text-align: center;
+    border-radius: 6px;
+}
+ 
+.site-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+}
+ 
+.site-header p {
+    margin: 6px 0 0;
+    font-size: 1rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+ 
+.page {
+    display: flex;
+    gap: 32px;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: #e8dcbc;
+    border-radius: 6px;
+}
+ 
+/*Left panel*/
+.panel {
+    flex: 0 0 340px;
+}
+ 
+.panel h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+ 
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    background-color: #fff8e6;
+    border: 1px solid #c9b78a;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+ 
+#question-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+ 
+/* Blue bar for each Where is  question */
+#question-list .question {
+    margin-top: 4px;
+    padding: 3px 6px;
+    background-color: #2f7fbf;
+    color: #000;
+    text-align: center;
+    font-size: 0.95rem;
+}
+ 
+/* Feedback lines under each question */
+#question-list .correct,
+#question-list .wrong {
+    padding: 2px 6px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+ 
+#question-list .correct {
+    color: #3e8e2f;
+}
+ 
+#question-list .wrong {
+    color: #d40000;
+}
+ 
+/* final result */
+#final-score {
+    margin-top: 24px;
+    font-size: 2.4rem;
+    font-weight: bold;
+    line-height: 1.15;
+    text-align: center;
+}
+ 
+#final-score .time-line {
+    display: block;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: normal;
+}
+ 
+#final-score .new-record {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.1rem;
+    color: #b8860b;
+    animation: glow 1s ease-in-out infinite alternate;
+}
+ 
+#restart-btn {
+    display: block;
+    margin: 18px auto 0;
+    padding: 8px 22px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #d22030;   
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+ 
+#restart-btn:hover {
+    background-color: #a8101e;
+}
+ 
+/*Map panel*/
+.map-wrap {
+    flex: 1;
+}
+ 
+#map {
+    width: 100%;
+    height: 760px;
+    border: 2px solid #c9b78a;
+}
+ 
+/* shakes the map when the answer is wrong  */
+.shake {
+    animation: shake 0.45s ease-in-out;
+}
+ 
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-5px); }
+    80%      { transform: translateX(5px); }
+}
+ 
+@keyframes glow {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+}
+ 
+/* Small screens: stack the panels  */
+@media (max-width: 860px) {
+    .page {
+        flex-direction: column;
+    }
+ 
+    .panel {
+        flex: none;
+    }
+ 
+    #map {
+        height: 600px;
+    }
+}
